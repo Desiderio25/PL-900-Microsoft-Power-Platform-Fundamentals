@@ -87,16 +87,45 @@ Once you have configured the connection reference, we can configure the trigger.
 
 We only want to send a notification for high-priority requests. Add a condition to check the priority value.
 
+> [!IMPORTANT]
+> **Understanding Choice Column Values in Conditions**
+>
+> Choice columns in Dataverse store integer values internally, not text labels. When creating conditions in Power Automate, you must use these integer values for the comparison to work correctly.
+>
+> **For the Priority column created in Lab 1:**
+> - Low = **1**
+> - Medium = **2**
+> - High = **3**
+> - Urgent = **4**
+>
+> If you enter text values like "High" or "Urgent" instead of the integer values, the condition will always return false and the flow will never trigger the email notification.
+
 12. Select the newly added condition, and configure as follows:
     -   In the left box, select **Choose a value**, and then in **Dynamic content**, under **Get a row by ID**, select **Priority**.
     -   Set the operator to **is equal to**.
-    -   In the right box, enter the integer value for **High**. To find this value, navigate to the **Priority** column in the **Facility Request** table and check the choice values.
-    -   Repeat the configuration for the **Urgent** value
-    -   Change the **And** dropdown to **Or**.
+    -   In the right box, enter **3** (the integer value for High).
+    -   Select **Add** to add another condition row.
+    -   In the new row, select **Choose a value**, then in **Dynamic content**, under **Get a row by ID**, select **Priority**.
+    -   Set the operator to **is equal to**.
+    -   In the right box, enter **4** (the integer value for Urgent).
+    -   Change the **And** dropdown between the two conditions to **Or**.
 
-        Your completed condition should be **Priority is equal to *High*** and **Priority is equal to *Urgent***, using the integer values from your **Priority** column.
+        Your completed condition should be: **Priority is equal to 3** OR **Priority is equal to 4**
 
         ![Screenshot showing Check Priority Condition](media/check-priority-condition.png)
+
+> [!TIP]
+> **How to Find Choice Column Integer Values:**
+>
+> If you need to verify the integer values for any choice column:
+> 1. Navigate to <https://make.powerapps.com>
+> 2. Select **Tables** from the left navigation
+> 3. Open your **Facility Request** table
+> 4. Select **Schema** > **Columns**
+> 5. Select the choice column (e.g., **Priority**)
+> 6. In the column details, you'll see each choice label with its corresponding **Value** (integer) field
+>
+> Alternatively, in the Power Automate flow designer, you can use the **Priority Value** field instead of **Priority** - the Value field automatically provides the integer representation.
 
 Now that we have our condition, we are going to configure the Notification email
 
