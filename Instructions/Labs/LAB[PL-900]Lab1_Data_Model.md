@@ -127,6 +127,22 @@ Next, we will need to create some columns to store information from each request
 | Priority                | Choice        | Choices: Low, Medium, High, Urgent                             |
 | Status                  | Choice        | Choices: New, In Progress, Completed, Cancelled (Default: New) |
 
+> [!NOTE]
+> **Important: Understanding Choice Column Values**
+>
+> Choice columns in Dataverse store data as integer values internally, not as text labels. Each choice option is automatically assigned an integer value starting from 1:
+> - **Priority column**: Low=1, Medium=2, High=3, Urgent=4
+> - **Category column**: Maintenance=1, Equipment=2, Supplies=3, Room Setup=4, Other=5
+> - **Status column**: New=1, In Progress=2, Completed=3, Cancelled=4
+>
+> These integer values are important when creating conditions in Power Automate flows (Lab 4). You can view these values by:
+> 1. Opening the table in the maker portal
+> 2. Selecting **Schema** > **Columns**
+> 3. Opening the choice column
+> 4. Viewing the **Value** field next to each choice label
+>
+> By default, Dataverse assigns sequential integer values starting at 1, but you can customize these values when creating the choices if needed.
+
 ## Task 3: Enter sample data
 
 Next, we are going to add some sample data so when we build apps from the tables, there will be data to display.
