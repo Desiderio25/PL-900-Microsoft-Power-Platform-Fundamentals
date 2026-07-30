@@ -65,7 +65,9 @@ Contoso wants to automatically notify the facilities team whenever a new high-pr
 
 Once you have configured the connection reference, we can configure the trigger.
 
-7.  In the trigger step, configure the following settings:
+### Task 1: Configure the trigger
+
+1.  In the trigger step, configure the following settings:
     -   **Change type:** Select **Added**.
     -   **Table name:** Select **Facility Requests** (the table you created earlier).
     -   **Scope:** Select **Organization** (to trigger for all users).
@@ -73,7 +75,9 @@ Once you have configured the connection reference, we can configure the trigger.
         ![Screenshot showing configuring the Dataverse trigger](media/d94a58dbdd9440493fd10ff2f97479c0.png)
 
 
-1. Below the **When a row is added, modified or deleted** trigger, select **+** to add an action.
+### Task 2: Add the Get a row by ID action
+
+1. Below the **When a row is added, modified, or deleted** trigger, select **+** to add an action.
 
 1. Search for `Get a row by ID` and select **Get a row by ID** under **Microsoft Dataverse**.
 
@@ -83,24 +87,26 @@ Once you have configured the connection reference, we can configure the trigger.
 
       ![Screenshot showing the Get a row by ID configuration](media/trigger-step.png)
 
+### Task 3: Configure the priority condition
+
 1.  In the **Copilot** pane on the right, enter the following command: `Add a condition to see if the Priority is equal to high`.
 
 We only want to send a notification for high-priority requests. Add a condition to check the priority value.
 
-12. Select the newly added condition, and configure as follows:
+1. Select the newly added condition, and configure as follows:
     -   In the left box, select **Choose a value**, and then in **Dynamic content**, under **Get a row by ID**, select **Priority**.
     -   Set the operator to **is equal to**.
-    -   In the right box, enter the integer value for **High**. To find this value, navigate to the **Priority** column in the **Facility Request** table and check the choice values.
-    -   Repeat the configuration for the **Urgent** value
+    -   In the right box, enter **3**, the value for **High**.
+    -   Repeat the configuration for **Urgent**, using **4**.
     -   Change the **And** dropdown to **Or**.
 
-        Your completed condition should be **Priority is equal to *High*** and **Priority is equal to *Urgent***, using the integer values from your **Priority** column.
+        Your completed condition should use **Or**: **Priority is equal to 3 (High)** or **Priority is equal to 4 (Urgent)**.
 
         ![Screenshot showing Check Priority Condition](media/check-priority-condition.png)
 
-Now that we have our condition, we are going to configure the Notification email
+### Task 4: Configure the notification email
 
-13.  In the If **True/Yes** branch of the condition, select the **+** button to **Add an action**.
+1.  In the If **True/Yes** branch of the condition, select the **+** button to **Add an action**.
 1.  Search for **"Send an email"** and select **Send an email (V2)** from the **Office 365 Outlook** connector.
 
     ![Screenshot showing configuring Outlook](media/90a78880d424996acdc268aa22b2935a.png)
@@ -109,7 +115,7 @@ Now that we have our condition, we are going to configure the Notification email
 > [!NOTE]
 > You may need to select the **Sign in** button. *(You may receive a browser had blocked the connection authentication popup window. If so, select the Popup icon in the address bar and choose Always allow pop-ups and redirects from https://make.powerautomate.com)*
 
-16. Configure the email:
+1. Configure the email:
     -   **To:** Enter your own email address (for testing purposes).
     -   **Subject:** Enter `High Priority Facility Request:` and insert the **Request Title** from Dynamic content.
     -   **Body:** Enter `A new high-priority facilities request has been submitted.` and add the following fields from **Dynamic content** under **Get a row by ID** on separate lines:
