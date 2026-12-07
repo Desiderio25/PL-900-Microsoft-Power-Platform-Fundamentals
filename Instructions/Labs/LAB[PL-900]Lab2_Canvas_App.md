@@ -97,7 +97,7 @@ In this task, you will:
 
 The first thing we want to do is to customize the main screen to include a welcome message that includes the logged in users name.
 
-1.  On the **Facility Request screen** (the default screen), select the **Facility Requests** header.
+1.  In **Tree view**, expand the **Facility Requests screen** (the default screen) and select the header container at the top of the screen. The generated app might not include a **Facility Requests** title label; select the header container itself, not a title label.
 1.  Select the **+ Insert** dropdown menu, and then select **Text Label**.
 1.  Set the **Value** of the **Text Label** field to **"Welcome"**
 1.  Format **Text Value** field as follows:
@@ -106,7 +106,7 @@ The first thing we want to do is to customize the main screen to include a welco
     -   **Background Color:** Blue
     -   **Text alignment:** Right
     -   **Height:** 52
-1.  With the same item selected, insert another **Text Label** field.
+1.  In **Tree view**, select the same header container again, and insert another **Text Label** field so both labels are in the header container.
 1.  Set the **Text** property to **User().FullName**
 1.  Format Text Value Field as follows:
     -   **Font Size:** 16
@@ -115,7 +115,7 @@ The first thing we want to do is to customize the main screen to include a welco
     -   **Alignment:** Right
     -   **Height:** 52
     -   **Width:** 225
-1.  Your new header will resemble the image below:
+1.  Arrange the labels on the right-hand side of the header, with **Welcome** followed by the user's full name. Your new header will resemble the image below, although the generated app might not include the **Facility Requests** title:
 
     ![Screenshot of your completed header](media/6eea919c180c5aac4906cff52077025b.png)
 
@@ -186,5 +186,3 @@ The first thing we want to do is to customize the main screen to include a welco
     -   You can fill in a new request and click Submit to save it.
     -   Selecting a record in the gallery displays its details in the form on the right.
 1.  Close the preview and **Save** your app as **Facility Request App** (File \> Save or Ctrl+S).
-
-
