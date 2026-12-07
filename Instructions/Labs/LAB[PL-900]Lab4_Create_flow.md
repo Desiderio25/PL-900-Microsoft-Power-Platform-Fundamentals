@@ -98,7 +98,9 @@ Contoso wants to automatically notify the facilities team whenever a new high-pr
 
 ## Task 3: Configure the priority condition
 
-1. In the **Copilot** pane on the right, enter the following command: `Add a condition to see if the Priority is equal to high`.
+1. Below the **Get a row by ID** action, select **+** to add an action.
+
+1. Search for `Condition` and select **Condition** under **Control**.
 
     We only want to send a notification for high-priority requests. Add a condition to check the priority value.
 
