@@ -3,7 +3,7 @@ lab:
     title: 'Lab 1: Create a data model'
     learning path: 'Learning Path: Manage the Microsoft Power Platform environment'
     module: 'Describe Microsoft Dataverse'
-    description: In this lab, learners will create a data model in Microsoft Dataverse. You will create a custom Facility Request table with various column types, and use Copilot to build a Room table and add a lookup relationship.
+    description: In this lab, learners will create a data model in Microsoft Dataverse. You will create a custom Facility Request table with various column types, build a Room table with or without Copilot, and add a lookup relationship.
     duration: 30 minutes
     level: 100
     islab: true
@@ -185,14 +185,21 @@ Next, we are going to add some sample data so when we build apps from the tables
 
 1. After entering all records, verify your data appears correctly in the grid view.
 
-# Exercise 2: Build a data model with Copilot assistance
+# Exercise 2: Build a Room data model
 
 There are many ways that you can build tables in Dataverse. In addition to the manual way we just did, you can also use tools like Copilot to assist you.
 
-> [!IMPORTANT]
-> When using Copilot your results can sometimes vary. For that reason, we are going to provide more guidance than specific step by steps to reflect the actual experience a bit more.
+> [!NOTE]
+> Copilot might not be available in your lab environment. Availability depends on factors such as region, language, and administrator settings. If the Copilot pane or the **Start with a blank table** option is missing, use **Option B** below. Stay in the **Dev One** environment so that the Room and Facility Request tables are created in the same environment. For Copilot requirements, see [Build apps through conversation with Copilot](https://learn.microsoft.com/power-apps/maker/canvas-apps/ai-conversations-create-app).
 
 ## Task 1: Create the Room table
+
+Complete **either Option A or Option B**, not both. Both options create the Room table needed for Task 2 and later labs.
+
+### Option A: Use Copilot
+
+> [!IMPORTANT]
+> When using Copilot your results can sometimes vary. For that reason, we are going to provide more guidance than specific step by steps to reflect the actual experience a bit more.
 
 1. In the left navigation pane, select **Tables**.
 
@@ -238,6 +245,31 @@ There are many ways that you can build tables in Dataverse. In addition to the m
 1. Select the **Save and exit** button to create your new Room table.
 
 1. In the **Done working?** dialog, select **Save and exit**.
+
+### Option B: Create the Room table manually (without Copilot)
+
+1. In the left navigation pane, select **Tables**.
+
+1. Select **+ New table**, and then select **Table (advanced properties)**, as in Exercise 1.
+
+1. In the **Properties** panel, set the **Display name** to **Room**.
+
+1. Select the **Primary Column** tab, and set the **Display name** to **Room Name**.
+
+1. Select **Save** to create the table.
+
+1. Under **Room columns and data**, select **+** and add each of the following columns. Select **Save** after configuring each column.
+
+    | **Column Display Name** | **Data Type**       |
+    |-------------------------|---------------------|
+    | Campus                  | Single Line of Text |
+    | Building                | Single Line of Text |
+    | Floor                   | Single Line of Text |
+    | Conference Room         | Yes/No              |
+
+1. Select **Edit**, then **+ New row** (or the first empty row), and enter the three sample records shown in Option A. Enter the values from the **Room** column in **Room Name**.
+
+1. Verify that all three records are saved and appear in the grid, then continue to **Task 2**.
 
 ## Task 2: Create a Room Lookup field in the Facility Request table.
 

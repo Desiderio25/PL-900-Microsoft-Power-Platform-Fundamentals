@@ -27,6 +27,9 @@ In this lab, you will learn to:
 
 Contoso wants to automatically notify the facilities team whenever a new high-priority facilities request is submitted. You will create an automated cloud flow that triggers when a new row is added to the Facility Request table and sends an email notification if the priority is High or Urgent.
 
+> [!NOTE]
+> Copilot is optional and might not appear in your lab environment. This lab uses the manual flow designer, so you can complete every exercise without Copilot. Use **+ Create** > **Automated cloud flow** rather than a Copilot prompt, and remain in **Dev One**, where your Facility Request table is stored. If you want to check Copilot availability with your administrator, see [Copilot in cloud flows FAQ](https://learn.microsoft.com/power-automate/faq-copilot-cloud-flows).
+
 # Exercise 1: Create an automated cloud flow
 
 1. In a new Browser window, navigate to <https://make.powerautomate.com> (or select Power Automate from the app launcher) and sign in.
